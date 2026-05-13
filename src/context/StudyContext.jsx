@@ -15,6 +15,8 @@ export const StudyProvider = ({ children }) => {
   const [mode, setMode] = useState('explain');
   const [messages, setMessages] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [chatSessions, setChatSessions] = useState([]);
+  const [currentSessionId, setCurrentSessionId] = useState(null);
 
   useEffect(() => {
     const history = loadHistory();
@@ -22,20 +24,42 @@ export const StudyProvider = ({ children }) => {
       setSubject(history.subject || 'Pemrograman');
       setMode(history.mode || 'explain');
       setMessages(history.messages || []);
+      setChatSessions(history.chatSessions || []);
+      setCurrentSessionId(history.currentSessionId || null);
     }
   }, []);
 
   useEffect(() => {
-    if (messages.length > 0) {
-      saveHistory({ subject, mode, messages });
+    if (messages.length > 0 || chatSessions.length > 0) {
+      saveHistory({ subject, mode, messages, chatSessions, currentSessionId });
     }
-  }, [messages, subject, mode]);
+  }, [messages, subject, mode, chatSessions, currentSessionId]);
 
   const sendUserMessage = async (content) => {
     const userMessage = { role: 'user', content };
     const newMessages = [...messages, userMessage];
     setMessages(newMessages);
     setIsLoading(true);
+
+    // Create or update session
+    if (messages.length === 0) {
+      const sessionId = Date.now().toString();
+      const newSession = {
+        id: sessionId,
+        title: content.slice(0, 50),
+        timestamp: new Date().toISOString(),
+        messageCount: 1,
+      };
+      setChatSessions([newSession, ...chatSessions]);
+      setCurrentSessionId(sessionId);
+    } else if (currentSessionId) {
+      setChatSessions(prev => 
+        prev.map(s => s.id === currentSessionId 
+          ? { ...s, messageCount: newMessages.length }
+          : s
+        )
+      );
+    }
 
     try {
       const assistantMessage = { role: 'assistant', content: '' };
@@ -56,7 +80,16 @@ export const StudyProvider = ({ children }) => {
 
   const clearHistory = () => {
     setMessages([]);
+    setCurrentSessionId(null);
     clearStoredHistory();
+  };
+
+  const deleteSession = (sessionId) => {
+    setChatSessions(prev => prev.filter(s => s.id !== sessionId));
+    if (currentSessionId === sessionId) {
+      setMessages([]);
+      setCurrentSessionId(null);
+    }
   };
 
   return (
@@ -68,7 +101,10 @@ export const StudyProvider = ({ children }) => {
       messages,
       isLoading,
       sendUserMessage,
-      clearHistory
+      clearHistory,
+      chatSessions,
+      currentSessionId,
+      deleteSession,
     }}>
       {children}
     </StudyContext.Provider>
