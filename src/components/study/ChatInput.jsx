@@ -27,15 +27,10 @@ export const ChatInput = () => {
 
   return (
     <>
-      <div style={{
-        background: 'var(--white)',
-        borderTop: '1px solid var(--gray-200)',
-        padding: '16px 24px 20px',
-        boxShadow: '0 -2px 8px rgba(0,0,0,0.04)',
-      }}>
-        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-          <form onSubmit={handleSubmit} style={{ display: 'flex', gap: '8px', alignItems: 'stretch' }}>
-            <div style={{ flex: 1, position: 'relative', display: 'flex' }}>
+      <div className="chat-input-container">
+        <div className="chat-input-wrapper">
+          <form onSubmit={handleSubmit} className="chat-form">
+            <div className="textarea-wrapper">
               <textarea
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
@@ -45,37 +40,21 @@ export const ChatInput = () => {
                     handleSubmit(e);
                   }
                 }}
-                placeholder="Ketik pertanyaan Anda... (Enter untuk kirim, Shift+Enter untuk baris baru)"
+                placeholder="Ketik pertanyaan Anda..."
                 rows={2}
                 disabled={isLoading}
-                style={{
-                  width: '100%',
-                  background: 'var(--gray-50)',
-                  border: '2px solid var(--gray-200)',
-                  color: 'var(--gray-900)',
-                  padding: '12px 16px',
-                  fontSize: '14px',
-                  fontFamily: 'var(--font-body)',
-                  lineHeight: '1.6',
-                  resize: 'none',
-                  outline: 'none',
-                  transition: 'border-color 0.2s',
-                  borderRadius: '8px',
-                }}
+                className="chat-textarea"
                 onFocus={e => e.target.style.borderColor = 'var(--blue-400)'}
                 onBlur={e => e.target.style.borderColor = 'var(--gray-200)'}
               />
             </div>
 
-            <div style={{ display: 'flex', gap: '8px' }}>
+            <div className="button-group">
               <button
                 type="submit"
                 disabled={!input.trim() || isLoading}
-                className="btn btn-primary"
+                className="btn btn-primary send-btn"
                 style={{
-                  width: '48px', height: '48px',
-                  padding: '0',
-                  justifyContent: 'center',
                   opacity: input.trim() && !isLoading ? 1 : 0.5,
                   cursor: input.trim() && !isLoading ? 'pointer' : 'not-allowed',
                 }}
@@ -93,16 +72,7 @@ export const ChatInput = () => {
                 type="button"
                 onClick={handleClear}
                 title="Hapus riwayat"
-                style={{
-                  width: '48px', height: '48px',
-                  background: 'transparent',
-                  color: 'var(--gray-500)',
-                  border: '2px solid var(--gray-200)',
-                  borderRadius: '8px',
-                  cursor: 'pointer',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  transition: 'all 0.2s',
-                }}
+                className="clear-btn"
                 onMouseEnter={e => {
                   e.currentTarget.style.borderColor = 'var(--gray-400)';
                   e.currentTarget.style.color = 'var(--gray-700)';
@@ -119,26 +89,17 @@ export const ChatInput = () => {
             </div>
           </form>
 
-          <div style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            marginTop: '8px',
-          }}>
+          <div className="chat-info">
             {isLoading ? (
-              <span style={{
-                fontSize: '12px',
-                color: 'var(--blue-600)',
-                fontWeight: '500',
-              }} className="animate-pulse-blue">
+              <span className="loading-text animate-pulse-blue">
                 AI sedang mengetik...
               </span>
             ) : (
-              <span style={{ fontSize: '12px', color: 'var(--gray-500)' }}>
+              <span className="hint-text">
                 Enter untuk kirim
               </span>
             )}
-            <span style={{ fontSize: '12px', color: 'var(--gray-500)' }}>
+            <span className="message-count">
               {messages.length} pesan
             </span>
           </div>

@@ -40,32 +40,15 @@ export const ModeSelector = () => {
   const { mode, setMode } = useStudy();
 
   return (
-    <div style={{
-      background: 'var(--white)',
-      borderBottom: '1px solid var(--gray-200)',
-      padding: '0 24px',
-    }}>
-      <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'flex', gap: '4px' }}>
+    <div className="mode-selector-container">
+      <div className="mode-selector-wrapper">
         {modes.map((m) => {
           const active = mode === m.id;
           return (
             <button
               key={m.id}
               onClick={() => setMode(m.id)}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                padding: '14px 20px',
-                background: active ? 'var(--blue-50)' : 'transparent',
-                color: active ? 'var(--blue-700)' : 'var(--gray-600)',
-                border: 'none',
-                borderBottom: `3px solid ${active ? 'var(--blue-600)' : 'transparent'}`,
-                cursor: 'pointer',
-                transition: 'all 0.2s',
-                fontSize: '14px',
-                fontWeight: active ? '600' : '500',
-              }}
+              className={`mode-btn ${active ? 'mode-btn-active' : ''}`}
               onMouseEnter={e => {
                 if (!active) {
                   e.currentTarget.style.color = 'var(--gray-900)';
@@ -79,14 +62,10 @@ export const ModeSelector = () => {
                 }
               }}
             >
-              {m.icon}
-              <span>{m.label}</span>
+              <span className="mode-icon">{m.icon}</span>
+              <span className="mode-label">{m.label}</span>
               {active && (
-                <span style={{
-                  fontSize: '12px',
-                  color: 'var(--blue-600)',
-                  opacity: 0.8,
-                }}>· {m.desc}</span>
+                <span className="mode-desc">· {m.desc}</span>
               )}
             </button>
           );

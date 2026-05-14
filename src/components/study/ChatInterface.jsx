@@ -3,14 +3,9 @@ import { ChatInput } from './ChatInput';
 
 export const ChatInterface = () => {
   return (
-    <div style={{
-      display: 'flex',
-      flexDirection: 'column',
-      height: 'calc(100vh - 200px)',
-      background: 'var(--white)',
-    }}>
-      <div style={{ flex: 1, overflowY: 'auto', background: 'var(--gray-50)' }}>
-        <div style={{ maxWidth: '1100px', margin: '0 auto', height: '100%' }}>
+    <div className="chat-interface">
+      <div className="message-container">
+        <div className="message-wrapper">
           <MessageList />
         </div>
       </div>

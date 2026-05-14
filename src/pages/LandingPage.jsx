@@ -28,15 +28,6 @@ export const LandingPage = () => {
           gap: '24px',
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <div style={{
-              width: '32px', height: '32px',
-              background: 'linear-gradient(135deg, var(--blue-600), var(--blue-700))',
-              borderRadius: '6px',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontSize: '14px', fontWeight: '700',
-              color: 'var(--white)',
-              fontFamily: 'var(--font-display)',
-            }}>S</div>
             <span style={{
               fontFamily: 'var(--font-display)',
               fontSize: '18px',

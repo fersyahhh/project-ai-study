@@ -140,19 +140,6 @@ export const HistorySidebar = ({ isOpen, onToggle }) => {
                   </div>
                   <button
                     onClick={(e) => handleDeleteSession(session.id, e)}
-                    style={{
-                      background: 'transparent',
-                      border: 'none',
-                      color: 'var(--gray-500)',
-                      cursor: 'pointer',
-                      padding: '4px',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      borderRadius: '4px',
-                      transition: 'all 0.2s',
-                      opacity: 0,
-                    }}
                     className="delete-btn"
                     onMouseEnter={e => {
                       e.currentTarget.style.background = 'var(--gray-700)';
@@ -213,8 +200,27 @@ export const HistorySidebar = ({ isOpen, onToggle }) => {
       />
 
       <style>{`
-        .history-sidebar > div:nth-child(2) > div:hover .delete-btn {
+        .delete-btn {
+          background: transparent;
+          border: none;
+          color: var(--gray-500);
+          cursor: pointer;
+          padding: 4px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 4px;
+          transition: all 0.2s;
           opacity: 1;
+        }
+        
+        @media (min-width: 768px) {
+          .delete-btn {
+            opacity: 0;
+          }
+          .history-sidebar > div:nth-child(2) > div:hover .delete-btn {
+            opacity: 1;
+          }
         }
       `}</style>
     </>

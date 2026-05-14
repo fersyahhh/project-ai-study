@@ -66,19 +66,6 @@ export const MessageList = () => {
             gap: '10px',
           }}
         >
-          {message.role === 'assistant' && (
-            <div style={{
-              width: '32px', height: '32px',
-              background: 'linear-gradient(135deg, var(--blue-600), var(--blue-700))',
-              borderRadius: '8px',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontSize: '14px', fontWeight: '700',
-              color: 'var(--white)',
-              fontFamily: 'var(--font-display)',
-              flexShrink: 0,
-            }}>S</div>
-          )}
-
           <div style={{
             maxWidth: '680px',
             padding: '12px 16px',
@@ -98,16 +85,6 @@ export const MessageList = () => {
 
       {isLoading && messages[messages.length - 1]?.role === 'assistant' && messages[messages.length - 1]?.content === '' && (
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <div style={{
-            width: '32px', height: '32px',
-            background: 'linear-gradient(135deg, var(--blue-600), var(--blue-700))',
-            borderRadius: '8px',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            fontSize: '14px', fontWeight: '700',
-            color: 'var(--white)',
-            fontFamily: 'var(--font-display)',
-            flexShrink: 0,
-          }}>S</div>
           <div style={{
             background: 'var(--gray-100)',
             padding: '14px 18px',
